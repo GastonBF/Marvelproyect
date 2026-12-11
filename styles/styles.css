@@ -16,11 +16,12 @@ img {
 }
 
 header {
-  padding: 30px 20px;
+  padding: 20px 10px;
 }
 
 .logo-marvel {
-  width: 280px;
+  width: 100%;
+  max-width: 200px;
   height: auto;
 }
 
@@ -29,8 +30,8 @@ header {
   font-weight: 400;
   color: #ffffff;
   text-align: center;
-  font-size: 5rem;
-  margin-bottom: 30px;
+  font-size: clamp(2rem, 8vw, 4rem);
+  margin-bottom: 20px;
 }
 .mundo {
   color: #ffffff;
@@ -44,25 +45,21 @@ header {
 /* Barra del header */
 header .menu {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 25px;
-  padding: 20px;
+  justify-content: center;
+  gap: 20px;
+  padding: 10px;
 }
 
 .menu-contenido {
   display: flex;
-  flex: 1;
-  flex-direction: row;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 25px;
+  gap: 20px;
+  width: 100%;
   min-width: 0;
-}
-
-header .menu::after {
-  content: "";
-  flex: 0 0 280px;
 }
 
 header .logo-marvel {
@@ -75,8 +72,10 @@ header .logo-marvel {
 
 .nav ul {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 30px;
+  justify-content: center;
+  gap: 15px;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -99,11 +98,17 @@ header .logo-marvel {
 header .menu form {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 5px;
+  width: 100%;
+  max-width: 100%;
 }
 
 .buscador {
-  width: 200px;
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  max-width: 200px;
   height: 40px;
   padding: 8px 12px;
   border: 1px solid #ed1d24;
@@ -111,6 +116,10 @@ header .menu form {
   font-family: "Barlow", sans-serif;
   font-size: 1rem;
   outline-color: #7b2cbf;
+}
+
+header .menu .btn {
+  flex-shrink: 0;
 }
 
 .btn {
@@ -130,17 +139,136 @@ header .menu form {
   background-color: #7b2cbf;
 }
 /* Estilos del main */
+.grid-inicio {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "bienvenida"
+    "doomsday"
+    "galeria"
+    "secciones";
+  gap: 20px;
+  padding: 20px;
+}
+
+.area-bienvenida {
+  grid-area: bienvenida;
+}
+
+.area-doomsday {
+  grid-area: doomsday;
+}
+
+.area-galeria {
+  grid-area: galeria;
+  min-width: 0;
+  width: 100%;
+}
+
+/* Galería de Avengers Doomsday */
+
+.area-galeria .section-title {
+  text-align: center;
+  text-shadow: 0 0 15px rgba(237, 29, 36, 0.6);
+  margin-bottom: 25px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.galeria-doomsday {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 120px;
+  grid-template-areas:
+    "doom1 doom2"
+    "doom1 doom3"
+    "doom4 doom3"
+    "doom5 doom5"
+    "doom6 doom7"
+    "doom6 doom7"
+    "doom8 doom8";
+  gap: 10px;
+  width: 100%;
+  margin: 20px auto;
+}
+
+.doom-1 {
+  grid-area: doom1;
+}
+
+.doom-2 {
+  grid-area: doom2;
+}
+
+.doom-3 {
+  grid-area: doom3;
+}
+
+.doom-4 {
+  grid-area: doom4;
+}
+
+.doom-5 {
+  grid-area: doom5;
+}
+
+.doom-6 {
+  grid-area: doom6;
+}
+
+.doom-7 {
+  grid-area: doom7;
+}
+
+.doom-8 {
+  grid-area: doom8;
+}
+
+.galeria-doomsday img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 10px;
+  display: block;
+  border: 2px solid #6a0dad;
+  box-sizing: border-box;
+  box-shadow: 0 0 10px rgba(106, 13, 173, 0.5);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.galeria-doomsday img:hover {
+  transform: scale(1.03);
+  border-color: #ed1d24;
+  box-shadow: 0 0 20px rgba(237, 29, 36, 0.8);
+  position: relative;
+  z-index: 1;
+}
+
+.area-secciones {
+  grid-area: secciones;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 20px;
+}
 .secciones {
   display: flex;
+  flex-direction: column;
   align-items: center;
   gap: 20px;
   padding: 20px;
-  width: 80%;
-  margin: 0 auto 30px;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
 }
 
 .secciones img {
-  width: 150px;
+  width: 100%;
+  max-width: 250px;
   height: auto;
   border-radius: 10px;
   flex-shrink: 0;
@@ -151,7 +279,7 @@ header .menu form {
   font-weight: 400;
   color: #ed1d24;
   text-align: center;
-  font-size: 3rem;
+  font-size: 2rem;
   margin-bottom: 30px;
 }
 
@@ -160,7 +288,7 @@ header .menu form {
   font-weight: 400;
   color: #ffffff;
   text-align: center;
-  font-size: 1.5rem;
+  font-size: 1.1rem;
   margin-bottom: 30px;
 }
 
@@ -201,8 +329,8 @@ header .menu form {
   flex-wrap: wrap;
   justify-content: center;
   align-items: stretch;
-  gap: 30px;
-  padding: 30px;
+  gap: 15px;
+  padding: 20px;
   max-width: 1800px;
   margin: 0 auto;
 }
@@ -212,13 +340,15 @@ header .menu form {
   flex-direction: column;
   align-items: center;
   gap: 15px;
-  flex: 0 0 calc((100% - 60px) / 3);
+  flex: 1 1 340px;
+  max-width: 340px;
   min-width: 0;
   text-align: center;
   background-color: rgba(0, 0, 0, 0.25);
   border: 1px solid #7b2cbf;
   border-radius: 15px;
-  padding: 30px;
+  padding: 20px;
+  position: relative;
   transition:
     transform 0.3s ease,
     box-shadow 0.3s ease;
@@ -230,7 +360,7 @@ header .menu form {
 }
 
 .contenido-info {
-  display: flex;
+  display: none;
   flex-direction: column;
   align-items: center;
   gap: 15px;
@@ -248,13 +378,14 @@ header .menu form {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 80px;
+  min-height: auto;
   width: 100%;
   font-family: "Bangers", cursive;
   font-weight: 400;
   color: #ed1d24;
-  font-size: 2rem;
+  font-size: 1.8rem;
 }
+
 .contenido-description {
   font-family: "Barlow", sans-serif;
   font-weight: 400;
@@ -273,28 +404,101 @@ header .menu form {
   margin: 0 auto;
 }
 
-.contenido-toggle {
-  display: none;
+.peliculas-marvel .contenido-img {
+  object-fit: contain;
 }
-/* Estilos de la sección de contacto */
-.formulario-contacto {
+
+.contenido-toggle {
+  display: block;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.contenido-title label {
+  display: block;
+  cursor: pointer;
+}
+
+.contenido-title label::after {
+  content: " +";
+  color: #ffffff;
+}
+
+.contenido-toggle:checked ~ .contenido-info {
   display: flex;
-  flex-direction: column;
-  align-items: stretch;
+}
+
+.contenido-toggle:checked + .contenido-title label::after {
+  content: " −";
+}
+
+.contenido-toggle:focus-visible + .contenido-title {
+  outline: 2px solid #ffffff;
+}
+
+/* Estilos de la sección de contacto */
+.grid-contacto {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "introduccion"
+    "formulario";
   gap: 20px;
-  width: 50%;
+  padding: 20px;
+}
+
+.area-contacto-intro {
+  grid-area: introduccion;
+  min-width: 0;
+}
+
+.area-formulario {
+  grid-area: formulario;
+  min-width: 0;
+}
+
+.formulario-contacto {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "nombre"
+    "email"
+    "mensaje"
+    "enviar";
+  gap: 20px;
+  width: 100%;
   max-width: 800px;
   padding: 20px;
   margin: 0 auto 40px;
+  box-sizing: border-box;
   font-family: "Barlow", sans-serif;
   font-weight: 400;
   color: #ffffff;
+}
+
+.campo-nombre {
+  grid-area: nombre;
+}
+
+.campo-email {
+  grid-area: email;
+}
+
+.campo-mensaje {
+  grid-area: mensaje;
+}
+
+.campo-enviar {
+  grid-area: enviar;
 }
 
 .formulario-contacto div {
   display: flex;
   flex-direction: column;
   gap: 5px;
+  min-width: 0;
 }
 
 .formulario-contacto label {
@@ -320,7 +524,7 @@ header .menu form {
 }
 
 .formulario-contacto .btn {
-  align-self: center;
+  justify-self: center;
   padding: 10px 30px;
   font-family: "Barlow", sans-serif;
   font-weight: 400;
@@ -334,23 +538,25 @@ header .menu form {
 
 /* Estilos del footer */
 
-.footer-contenido {
+footer {
   display: flex;
-  flex: 1;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 20px;
-  min-width: 0;
-  padding: 20px;
+  padding: 20px 10px;
 }
 
-footer {
+.footer-contenido {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 25px;
-  padding: 30px 20px;
+  justify-content: center;
+  gap: 20px;
+  width: 100%;
+  min-width: 0;
+  padding: 10px;
+  box-sizing: border-box;
 }
 
 .footer-info {
@@ -358,6 +564,8 @@ footer {
   flex-direction: column;
   align-items: center;
   gap: 10px;
+  width: 100%;
+  overflow-wrap: anywhere;
   font-family: "Barlow", sans-serif;
   font-weight: 400;
   text-align: center;
@@ -378,6 +586,7 @@ footer .logo-marvel {
 
 .social-media {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   align-items: center;
   gap: 20px;
@@ -409,231 +618,184 @@ footer .nav ul {
   justify-content: center;
   flex-wrap: wrap;
   list-style: none;
-  gap: 30px;
+  gap: 15px;
 }
 
-footer::after {
-  content: "";
-  flex: 0 0 280px;
-}
+/*Responsive Design - Mobile First*/
 
-/*Responsive Design*/
-
-@media (max-width: 1500px) {
-  header .menu::after {
-    display: none;
-  }
-
-  .menu-contenido {
-    justify-content: flex-end;
-    flex-wrap: wrap;
-  }
-
-  header .logo-marvel {
-    width: 220px;
-  }
-
-  header .menu .nav ul {
-    gap: 20px;
-    flex-wrap: wrap;
-  }
-
-  footer::after {
-    display: none;
-  }
-
-  footer .logo-marvel {
-    width: 220px;
+/* Media Query - Tablet */
+@media (min-width: 768px) {
+  .galeria-doomsday {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: 150px;
+    grid-template-areas:
+      "doom1 doom1 doom2 doom2"
+      "doom1 doom1 doom4 doom3"
+      "doom5 doom5 doom4 doom3"
+      "doom6 doom7 doom7 doom7"
+      "doom6 doom8 doom8 doom8";
+    gap: 15px;
   }
 }
 
-@media (max-width: 1200px) {
-  header,
-  footer {
-    padding: 20px;
+/* Media Query - Escritorio */
+@media (min-width: 1024px) {
+  /* Header */
+  header {
+    padding: 30px 20px;
   }
 
-  header .logo-marvel {
-    width: 180px;
-    max-width: 100%;
-  }
-
-  footer .logo-marvel {
-    width: 180px;
-    height: auto;
-    max-width: 100%;
-  }
-
-  header .menu::after {
-    display: none;
+  .logo-marvel {
+    max-width: 220px;
   }
 
   .titulo-principal {
-    font-size: 3.5rem;
-    margin-bottom: 30px;
+    font-size: 5rem;
+    margin-bottom: 0;
   }
 
   header .menu {
-    flex-direction: column;
+    flex-direction: row;
+    justify-content: center;
     align-items: center;
     gap: 20px;
-    padding: 20px;
+    padding: 10px;
   }
 
   .menu-contenido {
-    flex-direction: column;
-    align-items: center;
-    width: 100%;
-    gap: 20px;
-  }
-
-  header .menu .nav ul {
+    flex: 0 1 auto;
+    flex-direction: row;
     flex-wrap: wrap;
-    justify-content: center;
-    gap: 15px;
+    width: auto;
+    gap: 25px;
   }
 
-  footer .nav ul {
-    gap: 15px;
+  .nav ul {
+    gap: 25px;
   }
 
+  header .menu form {
+    width: auto;
+  }
+
+  /* Grilla principal del Index */
+  .grid-inicio {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "bienvenida doomsday"
+      "galeria galeria"
+      "secciones secciones";
+    align-items: center;
+    gap: 30px;
+    padding: 30px;
+  }
+
+  .area-secciones {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 30px;
+  }
+
+  .bienvenida {
+    width: 100%;
+    margin: 0;
+  }
+
+  .doomsday {
+    width: 100%;
+    margin: 0;
+  }
+
+  .section-title {
+    font-size: 3rem;
+  }
+
+  .section-description {
+    font-size: 1.5rem;
+  }
+
+  /* Galería Doomsday - Escritorio */
+  .galeria-doomsday {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-auto-rows: 180px;
+    grid-template-areas:
+      "doom1 doom1 doom2 doom2 doom2 doom3"
+      "doom1 doom1 doom4 doom5 doom5 doom3"
+      "doom6 doom6 doom4 doom7 doom7 doom7"
+      "doom6 doom6 doom8 doom7 doom7 doom7";
+    gap: 20px;
+    max-width: 1600px;
+  }
+
+  /* Películas, Series y Programas */
+  .peliculas-marvel,
+  .series-marvel,
+  .programas-marvel {
+    gap: 30px;
+    padding: 30px;
+  }
+
+  .contenido-card {
+    flex: 0 0 calc((100% - 60px) / 3);
+    padding: 30px;
+  }
+
+  .contenido-title {
+    font-size: 2rem;
+    min-height: 80px;
+  }
+
+  .contenido-info {
+    display: flex;
+  }
+
+  .contenido-toggle {
+    display: none;
+  }
+
+  .contenido-title label {
+    cursor: default;
+  }
+
+  .contenido-title label::after,
+  .contenido-toggle:checked + .contenido-title label::after {
+    content: none;
+  }
+
+  /* Grilla principal de Contacto */
+  .grid-contacto {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    grid-template-areas: "introduccion formulario";
+    align-items: center;
+    gap: 30px;
+    padding: 30px;
+  }
+
+  /* Grilla del formulario */
+  .formulario-contacto {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "nombre email"
+      "mensaje mensaje"
+      "enviar enviar";
+    gap: 25px;
+  }
+
+  /* Footer */
   footer {
-    flex-direction: column;
+    flex-direction: row;
+    justify-content: center;
     align-items: center;
     gap: 20px;
     padding: 20px;
   }
 
   .footer-contenido {
-    width: 100%;
-  }
-}
-
-/* Diseño responsive para tablet */
-
-@media (max-width: 992px) {
-  .peliculas-marvel,
-  .series-marvel,
-  .programas-marvel {
-    gap: 20px;
-  }
-  .contenido-card {
-    flex-basis: calc((100% - 20px) / 2);
-  }
-  .formulario-contacto {
-    width: 75%;
-  }
-}
-/* Diseño responsive para celular */
-
-@media (max-width: 576px) {
-  .titulo-principal {
-    font-size: clamp(2rem, 8vw, 3rem);
-    text-align: center;
-  }
-
-  .peliculas-marvel,
-  .series-marvel,
-  .programas-marvel {
-    gap: 15px;
-    padding: 20px;
-  }
-
-  .contenido-card {
-    flex-basis: 100%;
-    padding: 20px;
-    position: relative;
-  }
-
-  .contenido-title {
-    font-size: 1.8rem;
-    min-height: auto;
-  }
-
-  .contenido-title label {
-    display: block;
-    cursor: pointer;
-  }
-
-  .contenido-title label::after {
-    content: " +";
-    color: #ffffff;
-  }
-
-  .contenido-toggle {
-    display: block;
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    opacity: 0;
-  }
-
-  .contenido-info {
-    display: none;
-  }
-
-  .contenido-toggle:checked ~ .contenido-info {
-    display: flex;
-  }
-
-  .contenido-toggle:checked + .contenido-title label::after {
-    content: " −";
-  }
-
-  .contenido-toggle:focus-visible + .contenido-title {
-    outline: 2px solid #ffffff;
-  }
-  .secciones {
-    flex-direction: column;
-    width: 90%;
-    gap: 20px;
-    padding: 20px;
-  }
-
-  .section-title {
-    font-size: 2rem;
-  }
-
-  .section-description {
-    font-size: 1.1rem;
-  }
-
-  .formulario-contacto {
-    width: 90%;
-  }
-
-  header .menu form {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-    width: 100%;
-    max-width: 100%;
-  }
-
-  header .buscador {
-    flex: 1;
-    min-width: 0;
-    max-width: 200px;
-  }
-
-  header .menu .btn {
-    flex-shrink: 0;
-  }
-
-  .footer-info {
-    width: 100%;
-    overflow-wrap: anywhere;
+    flex: 0 1 auto;
+    width: auto;
+    padding: 10px;
   }
 
   footer .nav ul {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 15px;
-  }
-
-  .social-media {
-    flex-wrap: wrap;
-    justify-content: center;
+    gap: 30px;
   }
 }

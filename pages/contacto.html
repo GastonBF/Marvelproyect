@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mundo Marvel - Contacto</title>
+    <link rel="icon" type="image/png" href="../images/favicon.png">
     <link rel="stylesheet" href="../styles/styles.css">
 </head>
 
@@ -37,37 +38,36 @@
                         aria-label="Buscar en Mundo Marvel">
                     <button type="submit" class="btn">Buscar</button>
                 </form>
-                </form>
 
             </div>
         </div>
     </header>
-    <main>
-        <section>
+    <main class="grid-contacto">
+        <section class="area-contacto-intro">
             <article class="contacto-intro">
                 <h2 class="section-title">Contacto</h2>
-                <p class="section-description">Si tienes alguna pregunta o comentario, no dudes en contactarnos.</p>
+                <p class="section-description">Si tenés alguna pregunta o comentario, no dudes en contactarnos.</p>
             </article>
         </section>
 
-        <section>
+        <section class="area-formulario">
             <form class="formulario-contacto">
-                <div>
+                <div class="campo-nombre">
                     <label for="name">Nombre:</label>
                     <input type="text" id="name" name="name" required>
                 </div>
 
-                <div>
+                <div class="campo-email">
                     <label for="email">Email:</label>
                     <input type="email" id="email" name="email" required>
                 </div>
 
-                <div>
+                <div class="campo-mensaje">
                     <label for="message">Mensaje:</label>
                     <textarea id="message" name="message" rows="5" required></textarea>
                 </div>
 
-                <button type="submit" class="btn">Enviar</button>
+                <button type="submit" class="btn campo-enviar">Enviar</button>
             </form>
         </section>
     </main>
