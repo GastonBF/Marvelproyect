@@ -1,15 +1,17 @@
 <!DOCTYPE html>
-<html lang="es" class="fondo-sitio">
+<html lang="es">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mundo Marvel - Programas</title>
     <link rel="icon" type="image/png" href="../images/favicon.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
     <link rel="stylesheet" href="../styles/styles.css">
 </head>
 
-<body>
+<body class="fondo-sitio">
     <header>
 
         <h1 class="titulo-principal">
@@ -17,30 +19,84 @@
             <span class="marvel">MARVEL</span>
         </h1>
 
-        <div class="menu">
+        <!-- Navbar Bootstrap -->
+        <nav class="navbar 2xl:navbar-expand navbar-marvel" data-bs-theme="dark" aria-label="Navegación principal">
 
-            <img class="logo-marvel" src="../images/logo.png" alt="Logo de Marvel">
+            <div class="container-fluid">
 
-            <div class="menu-contenido">
+                <!-- Logo -->
+                <a class="navbar-brand" href="../index.html">
+                    <img class="logo-marvel" src="../images/logo.png" alt="Logo de Marvel">
+                </a>
 
-                <nav class="nav">
-                    <ul>
-                        <li><a class="nav-link" href="../index.html">Inicio</a></li>
-                        <li><a class="nav-link" href="./peliculas.html">Peliculas</a></li>
-                        <li><a class="nav-link" href="./series.html">Series</a></li>
-                        <li><a class="nav-link" href="./programas.html">Programas</a></li>
-                        <li><a class="nav-link" href="./contacto.html">Contacto</a></li>
-                    </ul>
-                </nav>
+                <!-- Menú hamburguesa -->
+                <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer"
+                    data-bs-target="#menuMarvel" aria-controls="menuMarvel" aria-label="Abrir menú de navegación">
 
-                <form>
-                    <input class="buscador" type="search" name="buscar" placeholder="Buscar..."
-                        aria-label="Buscar en Mundo Marvel">
-                    <button type="submit" class="btn">Buscar</button>
-                </form>
+                    <span class="navbar-toggler-icon" aria-hidden="true"></span>
+
+                </button>
+
+                <!-- Menú desplegable -->
+                <dialog class="drawer drawer-end" id="menuMarvel" aria-labelledby="menuMarvelTitulo">
+
+                    <div class="drawer-header">
+
+                        <h2 class="drawer-title" id="menuMarvelTitulo">
+                            Mundo Marvel
+                        </h2>
+
+                        <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Cerrar menú">
+                        </button>
+
+                    </div>
+
+                    <div class="drawer-body">
+
+                        <!-- Enlaces de navegación -->
+                        <ul class="navbar-nav me-auto">
+
+                            <li class="nav-item">
+                                <a class="nav-link" href="../index.html">Inicio</a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link" href="peliculas.html">Películas</a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link" href="series.html">Series</a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link active" aria-current="page" href="programas.html">Programas</a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link" href="contacto.html">Contacto</a>
+                            </li>
+
+                        </ul>
+
+                        <!-- Buscador -->
+                        <form class="d-flex gap-2" role="search">
+
+                            <input class="form-control buscador" type="search" name="buscar" placeholder="Buscar..."
+                                aria-label="Buscar en Mundo Marvel">
+
+                            <button class="btn" type="submit">
+                                Buscar
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </dialog>
 
             </div>
-        </div>
+
+        </nav>
     </header>
     <main>
         <section>
@@ -161,16 +217,16 @@
                 <h2>Contacto</h2>
                 <p>Email: info@mundomarvel.com</p>
             </div>
-            <div class="menu">
-                <div class="nav">
+            <div class="footer-menu">
+                <nav class="footer-nav" aria-label="Navegación del pie de página">
                     <ul>
-                        <li><a class="nav-link" href="../index.html">Inicio</a></li>
-                        <li><a class="nav-link" href="peliculas.html">Películas</a></li>
-                        <li><a class="nav-link" href="series.html">Series</a></li>
-                        <li><a class="nav-link" href="programas.html">Programas</a></li>
-                        <li><a class="nav-link" href="contacto.html">Contacto</a></li>
+                        <li><a class="footer-link" href="../index.html">Inicio</a></li>
+                        <li><a class="footer-link" href="peliculas.html">Películas</a></li>
+                        <li><a class="footer-link" href="series.html">Series</a></li>
+                        <li><a class="footer-link" href="programas.html">Programas</a></li>
+                        <li><a class="footer-link" href="contacto.html">Contacto</a></li>
                     </ul>
-                </div>
+                </nav>
             </div>
             <div class="social-media">
                 <a href="#"><img class="footer-icon" src="../images/instagram.png" alt="Instagram"></a>
@@ -181,6 +237,9 @@
     <audio autoplay controls loop>
         <source src="../sound/programas.mp3" type="audio/mpeg">
     </audio>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+"
+        crossorigin="anonymous"></script>
 </body>
 
 </html>

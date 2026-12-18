@@ -11,8 +11,10 @@ img {
 }
 
 /* Estilos del header */
-.fondo-sitio {
+body.fondo-sitio {
   background: linear-gradient(135deg, #080808 0%, #4a1018 40%, #5b2080 100%);
+  min-height: 100vh;
+  color: #ffffff;
 }
 
 header {
@@ -43,66 +45,13 @@ header {
 }
 
 /* Barra del header */
-header .menu {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 20px;
-  padding: 10px;
-}
-
-.menu-contenido {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 20px;
-  width: 100%;
-  min-width: 0;
-}
 
 header .logo-marvel {
   flex-shrink: 0;
 }
 
-.nav {
-  display: flex;
-}
-
-.nav ul {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 15px;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.nav-link {
-  color: #ffffff;
-  text-decoration: none;
-  font-family: "Barlow", sans-serif;
-  font-weight: 800;
-  font-size: 1.1rem;
-  transition: color 0.3s ease;
-}
-
-.nav-link:hover {
-  color: #ed1d24;
-}
 
 /* Formulario de búsqueda */
-header .menu form {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  width: 100%;
-  max-width: 100%;
-}
 
 .buscador {
   flex: 1;
@@ -118,11 +67,7 @@ header .menu form {
   outline-color: #7b2cbf;
 }
 
-header .menu .btn {
-  flex-shrink: 0;
-}
-
-.btn {
+.navbar-marvel .btn {
   background-color: #ed1d24;
   color: #ffffff;
   border: none;
@@ -133,18 +78,228 @@ header .menu .btn {
   font-family: "Barlow", sans-serif;
   font-size: 1rem;
   font-weight: 600;
+  transition:
+    background-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
-.btn:hover {
+.navbar-marvel .btn:hover {
   background-color: #7b2cbf;
 }
+
+/* Navbar Bootstrap - Mundo Marvel */
+
+.navbar-marvel {
+  padding: 10px 20px;
+  width: 100%;
+  background: transparent;
+}
+
+.navbar-marvel .container-fluid {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+  background: transparent;
+}
+
+.navbar-marvel .navbar-brand {
+  margin: 0;
+}
+
+.navbar-marvel .logo-marvel {
+  width: 180px;
+  height: auto;
+  transition:
+    transform 0.3s ease,
+    filter 0.3s ease;
+}
+
+.navbar-marvel .navbar-brand:hover .logo-marvel,
+footer .logo-marvel:hover {
+  transform: scale(1.05);
+  filter: drop-shadow(0 0 10px #7b2cbf);
+}
+
+.navbar-marvel .navbar-brand:focus-visible .logo-marvel {
+  transform: scale(1.05);
+  filter: drop-shadow(0 0 10px #7b2cbf);
+  outline: 2px solid #b77bea;
+  outline-offset: 4px;
+  border-radius: 5px;
+}
+
+.navbar-marvel .navbar-brand:active .logo-marvel,
+footer a:active .logo-marvel {
+  transform: scale(0.95);
+  filter: drop-shadow(0 0 10px #ed1d24);
+}
+
+.navbar-marvel .navbar-nav {
+  gap: 20px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.navbar-marvel .nav-link {
+  display: inline-block;
+  font-family: "Barlow", sans-serif;
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #ffffff;
+  text-decoration: none;
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease,
+    text-shadow 0.3s ease;
+}
+
+.navbar-marvel .nav-link.active {
+  color: #ed1d24;
+}
+
+.navbar-marvel .nav-link:hover {
+  color: #ed1d24;
+  transform: scale(1.1);
+  text-shadow: 0 0 10px #8a2be2;
+}
+
+.navbar-marvel .nav-link:focus {
+  color: #ed1d24;
+  outline: 2px solid #8a2be2;
+  outline-offset: 5px;
+  border-radius: 5px;
+}
+
+.navbar-marvel .nav-link:active {
+  transform: scale(0.95);
+  color: #8a2be2;
+}
+
+/* Botón hamburguesa */
+
+.navbar-marvel .navbar-toggler {
+  padding: 10px 15px;
+  border: 2px solid #ed1d24;
+  border-radius: 8px;
+  background-color: transparent;
+  box-shadow: 0 0 10px #7b2cbf;
+  cursor: pointer;
+  transition:
+    background-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.navbar-marvel .navbar-toggler-icon {
+  width: 30px;
+  height: 30px;
+}
+
+.navbar-marvel .navbar-toggler:hover {
+  background-color: #7b2cbf;
+}
+
+.navbar-marvel .navbar-toggler:focus {
+  outline: 2px solid #8a2be2;
+  outline-offset: 4px;
+}
+
+.navbar-marvel .navbar-toggler:active {
+  transform: scale(0.95);
+}
+
+/* Menú hamburguesa desplegado */
+
+.navbar-marvel .drawer {
+  background: linear-gradient(135deg, #080808, #24102f);
+  color: #ffffff;
+  border-left: 2px solid #7b2cbf;
+}
+
+.navbar-marvel .drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px;
+  border-bottom: 2px solid #ed1d24;
+}
+
+.navbar-marvel .btn-close {
+    cursor: pointer;
+    transition:
+        transform 0.3s ease,
+        background-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.navbar-marvel .btn-close:hover {
+    transform: scale(1.1);
+    background-color: #7b2cbf;
+    box-shadow: 0 0 10px #7b2cbf;
+}
+
+.navbar-marvel .btn-close:focus-visible {
+    outline: 2px solid #b77bea;
+    outline-offset: 4px;
+}
+
+.navbar-marvel .btn-close:active {
+    transform: scale(0.9);
+    background-color: #5b2080;
+}
+
+.navbar-marvel .drawer-title {
+  font-family: "Bangers", cursive;
+  font-size: 2.5rem;
+  color: #ed1d24;
+  text-shadow: 2px 2px 0 #7b2cbf;
+  margin: 0;
+}
+
+.navbar-marvel .drawer-body {
+  padding: 25px;
+}
+
+.navbar-marvel form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.navbar-marvel .buscador {
+    background-color: #101010;
+    color: #ffffff;
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        background-color 0.3s ease;
+}
+
+.navbar-marvel .buscador:focus {
+  background-color: #151515;
+  color: #ffffff;
+  border-color: #7b2cbf;
+  box-shadow: 0 0 12px rgba(123, 44, 191, 0.8);
+  outline: 2px solid #b77bea;
+  outline-offset: 2px;
+}
+
+.navbar-marvel .buscador::placeholder {
+  color: #aaaaaa;
+}
+
 /* Estilos del main */
 .grid-inicio {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
     "bienvenida"
-    "doomsday"
+    "carousel"
     "galeria"
     "secciones";
   gap: 20px;
@@ -155,8 +310,198 @@ header .menu .btn {
   grid-area: bienvenida;
 }
 
-.area-doomsday {
-  grid-area: doomsday;
+.area-carousel {
+  grid-area: carousel;
+  min-width: 0;
+  width: 100%;
+}
+
+/* Estilos del Carousel de Marvel */
+
+.area-carousel .section-title {
+  text-align: center;
+  margin-bottom: 25px;
+  text-shadow: 0 0 15px #8a2be2;
+}
+
+#carouselMarvel {
+  position: relative;
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto 30px;
+  border: 2px solid #7b2cbf;
+  border-radius: 15px;
+  overflow: hidden;
+  background-color: #080808;
+  box-shadow: 0 0 20px #7b2cbf;
+  container-type: inline-size;
+}
+
+#carouselMarvel .carousel-item img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background-color: #080808;
+}
+
+#carouselMarvel .carousel-caption {
+  position: static;
+  width: 100%;
+  min-height: 150px;
+  padding: 15px 20px 45px;
+  text-align: center;
+  background: linear-gradient(180deg, #080808, #24102f);
+}
+
+#carouselMarvel .carousel-caption h3 {
+  font-family: "Bangers", cursive;
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  color: #ed1d24;
+  text-shadow:
+    2px 2px 0 #000000,
+    0 0 12px rgba(237, 29, 36, 0.5);
+  margin-bottom: 10px;
+}
+
+#carouselMarvel .carousel-caption p {
+  font-family: "Barlow", sans-serif;
+  font-size: clamp(1rem, 2vw, 1.3rem);
+  color: #ffffff;
+  margin: 0;
+}
+
+#carouselMarvel .carousel-overlay-controls {
+  position: static;
+}
+
+#carouselMarvel .carousel-control-prev,
+#carouselMarvel .carousel-control-next {
+  position: absolute;
+  top: 28.125cqw;
+  bottom: auto;
+  width: 40px;
+  height: 40px;
+  transform: translateY(-50%);
+  background-color: rgba(0, 0, 0, 0.7);
+  border: 2px solid #ed1d24;
+  border-radius: 50%;
+  opacity: 1;
+  cursor: pointer;
+  transition:
+    background-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+#carouselMarvel .carousel-control-prev {
+  left: 15px;
+  right: auto;
+}
+
+#carouselMarvel .carousel-control-next {
+  right: 15px;
+  left: auto;
+}
+
+#carouselMarvel .carousel-control-prev:hover,
+#carouselMarvel .carousel-control-next:hover {
+  background-color: #ed1d24;
+  box-shadow: 0 0 15px #8a2be2;
+}
+
+/* Indicadores del Carousel */
+#carouselMarvel .carousel-indicators {
+  position: absolute;
+  bottom: 15px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+}
+
+#carouselMarvel .carousel-indicators button {
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  margin: 0;
+  background-color: #ffffff;
+  border: none;
+  border-radius: 50%;
+  opacity: 0.5;
+  cursor: pointer;
+  transition:
+    background-color 0.3s ease,
+    transform 0.3s ease,
+    opacity 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+#carouselMarvel .carousel-indicators button.active {
+  background-color: #ed1d24;
+  opacity: 1;
+  transform: scale(1.3);
+  box-shadow: 0 0 10px #ed1d24;
+}
+
+#carouselMarvel .carousel-indicators button:hover {
+  background-color: #ed1d24;
+  opacity: 1;
+  transform: scale(1.2);
+}
+
+/* Botón de pausa del Carousel */
+#carouselMarvel .carousel-control-play-pause {
+  position: absolute;
+  bottom: 8px;
+  right: 15px;
+  width: 30px;
+  height: 30px;
+  color: #ffffff;
+  background-color: #080808;
+  border: 1px solid #ed1d24;
+  border-radius: 5px;
+  cursor: pointer;
+  transition:
+    background-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+}
+
+#carouselMarvel .carousel-control-play-pause:hover {
+  background-color: #ed1d24;
+}
+
+#carouselMarvel .carousel-control-prev:focus-visible,
+#carouselMarvel .carousel-control-next:focus-visible,
+#carouselMarvel .carousel-indicators button:focus-visible,
+#carouselMarvel .carousel-control-play-pause:focus-visible {
+  background-color: #7b2cbf;
+  box-shadow: 0 0 12px #7b2cbf;
+  outline: 2px solid #b77bea;
+  outline-offset: 3px;
+  opacity: 1;
+}
+
+#carouselMarvel .carousel-control-prev:active,
+#carouselMarvel .carousel-control-next:active {
+  transform: translateY(-50%) scale(0.9);
+  background-color: #7b2cbf;
+  box-shadow: 0 0 5px #7b2cbf;
+}
+
+#carouselMarvel .carousel-indicators button:active,
+#carouselMarvel .carousel-control-play-pause:active {
+  transform: scale(0.9);
+  background-color: #7b2cbf;
+  box-shadow: 0 0 5px #7b2cbf;
 }
 
 .area-galeria {
@@ -177,7 +522,7 @@ header .menu .btn {
 }
 
 .area-galeria .section-title:hover {
-    transform: scale(1.10);
+  transform: scale(1.1);
 }
 .galeria-doomsday {
   display: grid;
@@ -271,11 +616,31 @@ header .menu .btn {
 }
 
 .secciones img {
-  width: 100%;
-  max-width: 250px;
-  height: auto;
-  border-radius: 10px;
-  flex-shrink: 0;
+    width: 100%;
+    max-width: 250px;
+    height: auto;
+    border-radius: 10px;
+    flex-shrink: 0;
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.secciones a:hover img {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px #7b2cbf;
+}
+
+.secciones a:focus-visible img {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px #7b2cbf;
+    outline: 2px solid #b77bea;
+    outline-offset: 4px;
+}
+
+.secciones a:active img {
+    transform: scale(0.95);
+    box-shadow: 0 0 10px #ed1d24;
 }
 
 .section-title {
@@ -303,27 +668,6 @@ header .menu .btn {
   text-align: center;
 }
 
-/* Estilos de cuenta regresiva */
-.doomsday {
-  text-align: center;
-  padding: 20px;
-  margin: 40px auto;
-}
-
-.video-container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-}
-
-.video-container iframe {
-  width: 100%;
-  max-width: 800px;
-  aspect-ratio: 16 / 9;
-  height: auto;
-  border: none;
-}
 /* Estilos de películas, series y programas */
 
 .peliculas-marvel,
@@ -406,6 +750,26 @@ header .menu .btn {
   object-fit: cover;
   border-radius: 10px;
   margin: 0 auto;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.contenido-img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px #7b2cbf;
+}
+
+.contenido-info a:focus-visible .contenido-img {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px #7b2cbf;
+  outline: 2px solid #b77bea;
+  outline-offset: 4px;
+}
+
+.contenido-info a:active .contenido-img {
+  transform: scale(0.95);
+  box-shadow: 0 0 10px #ed1d24;
 }
 
 .peliculas-marvel .contenido-img {
@@ -474,12 +838,107 @@ header .menu .btn {
   gap: 20px;
   width: 100%;
   max-width: 800px;
-  padding: 20px;
   margin: 0 auto 40px;
   box-sizing: border-box;
   font-family: "Barlow", sans-serif;
   font-weight: 400;
   color: #ffffff;
+  background: linear-gradient(145deg, #080808, #24102f);
+  padding: 30px;
+  border: 2px solid #7b2cbf;
+  border-radius: 15px;
+  box-shadow: 0 0 20px rgba(123, 44, 191, 0.5);
+}
+
+.formulario-contacto .form-label {
+  font-family: "Barlow", sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+.formulario-contacto .form-control {
+  width: 100%;
+  background-color: #101010;
+  color: #ffffff;
+  border: 1px solid #ed1d24;
+  border-radius: 8px;
+  padding: 12px;
+  font-family: "Barlow", sans-serif;
+  font-size: 1.1rem;
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.formulario-contacto .form-control:hover {
+  border-color: #7b2cbf;
+  box-shadow: 0 0 8px rgba(123, 44, 191, 0.5);
+}
+
+.formulario-contacto .form-control:focus {
+  background-color: #151515;
+  color: #ffffff;
+  border-color: #7b2cbf;
+  box-shadow: 0 0 12px rgba(123, 44, 191, 0.8);
+  outline: 2px solid #b77bea;
+  outline-offset: 2px;
+}
+
+.formulario-contacto .form-control::placeholder {
+  color: #aaaaaa;
+  opacity: 1;
+}
+
+.formulario-contacto .campo-enviar {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+}
+
+.formulario-contacto .btn {
+  width: 100%;
+  max-width: 250px;
+  height: 45px;
+  background-color: #ed1d24;
+  color: #ffffff;
+  font-family: "Barlow", sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 8px;
+  transition:
+    background-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+  cursor: pointer;
+  padding: 10px 30px;
+}
+
+.formulario-contacto .btn:hover {
+  background-color: #7b2cbf;
+  box-shadow: 0 0 15px #7b2cbf;
+  transform: scale(1.05);
+}
+
+.navbar-marvel .btn:focus-visible,
+.formulario-contacto .btn:focus-visible {
+  background-color: #7b2cbf;
+  color: #ffffff;
+  box-shadow: 0 0 15px #7b2cbf;
+  outline: 2px solid #b77bea;
+  outline-offset: 4px;
+}
+
+.navbar-marvel .btn:active,
+.formulario-contacto .btn:active {
+  transform: scale(0.95);
+  background-color: #5b2080;
+  color: #ffffff;
+  box-shadow: 0 0 5px #7b2cbf;
 }
 
 .campo-nombre {
@@ -505,35 +964,8 @@ header .menu .btn {
   min-width: 0;
 }
 
-.formulario-contacto label {
-  font-family: "Barlow", sans-serif;
-  font-weight: 400;
-  font-size: 1.2rem;
-}
-
-.formulario-contacto input,
-.formulario-contacto textarea {
-  width: 100%;
-  padding: 10px;
-  box-sizing: border-box;
-  font-family: "Barlow", sans-serif;
-  font-weight: 400;
-  font-size: 1rem;
-  border-radius: 5px;
-  border: none;
-}
-
 .formulario-contacto textarea {
   resize: vertical;
-}
-
-.formulario-contacto .btn {
-  justify-self: center;
-  padding: 10px 30px;
-  font-family: "Barlow", sans-serif;
-  font-weight: 400;
-  font-size: 1.1rem;
-  cursor: pointer;
 }
 
 .contacto-intro {
@@ -586,6 +1018,9 @@ footer {
 
 footer .logo-marvel {
   flex-shrink: 0;
+  transition:
+    transform 0.3s ease,
+    filter 0.3s ease;
 }
 
 .social-media {
@@ -599,30 +1034,83 @@ footer .logo-marvel {
 .footer-icon {
   width: 24px;
   height: 24px;
-  transition: transform 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    filter 0.3s ease;
 }
 
 .footer-icon:hover {
   transform: scale(1.2);
+  filter: drop-shadow (0 0 8px #7b2cbf);
 }
 
-footer .menu {
+.social-media a:focus-visible .footer-icon {
+  transform: scale(1.2);
+  filter: drop-shadow(0 0 8px #7b2cbf);
+  outline: 2px solid #b77bea;
+  outline-offset: 4px;
+  border-radius: 5px;
+}
+
+.social-media a:active .footer-icon {
+  transform: scale(0.9);
+  filter: drop-shadow(0 0 8px #ed1d24);
+}
+
+.footer-menu {
   display: flex;
   justify-content: center;
   align-items: center;
+  width: 100%;
 }
 
-footer .nav {
+.footer-nav {
   display: flex;
   justify-content: center;
 }
 
-footer .nav ul {
+.footer-nav ul {
   display: flex;
   justify-content: center;
+  align-items: center;
   flex-wrap: wrap;
   list-style: none;
   gap: 15px;
+  margin: 0;
+  padding: 0;
+}
+
+.footer-link {
+  display: inline-block;
+  color: #ffffff;
+  text-decoration: none;
+  font-family: "Barlow", sans-serif;
+  font-weight: 800;
+  font-size: 1.1rem;
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease,
+    text-shadow 0.3s ease;
+}
+
+.footer-link:hover {
+  color: #ed1d24;
+  transform: scale(1.1);
+  text-shadow: 0 0 10px #7b2cbf;
+}
+
+.footer-link:focus-visible {
+  color: #ed1d24;
+  text-shadow: 0 0 10px #7b2cbf;
+  outline: 2px solid #b77bea;
+  outline-offset: 5px;
+  border-radius: 5px;
+}
+
+.footer-link:active {
+  transform: scale(0.95);
+  color: #b77bea;
+  text-shadow: 0 0 10px #ed1d24;
 }
 
 /*Responsive Design - Mobile First*/
@@ -658,35 +1146,12 @@ footer .nav ul {
     margin-bottom: 0;
   }
 
-  header .menu {
-    flex-direction: row;
-    justify-content: center;
-    align-items: center;
-    gap: 20px;
-    padding: 10px;
-  }
-
-  .menu-contenido {
-    flex: 0 1 auto;
-    flex-direction: row;
-    flex-wrap: wrap;
-    width: auto;
-    gap: 25px;
-  }
-
-  .nav ul {
-    gap: 25px;
-  }
-
-  header .menu form {
-    width: auto;
-  }
 
   /* Grilla principal del Index */
   .grid-inicio {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-areas:
-      "bienvenida doomsday"
+      "bienvenida carousel"
       "galeria galeria"
       "secciones secciones";
     align-items: center;
@@ -700,11 +1165,6 @@ footer .nav ul {
   }
 
   .bienvenida {
-    width: 100%;
-    margin: 0;
-  }
-
-  .doomsday {
     width: 100%;
     margin: 0;
   }
@@ -799,7 +1259,165 @@ footer .nav ul {
     padding: 10px;
   }
 
-  footer .nav ul {
+  .footer-nav ul {
     gap: 30px;
   }
+}
+
+/* Navbar Bootstrap - Escritorio */
+
+@container (min-width: 1536px) {
+  .navbar-marvel .container-fluid {
+    justify-content: center;
+    gap: 30px;
+  }
+
+  .navbar-marvel .logo-marvel {
+    width: 200px;
+  }
+
+  .navbar-marvel .drawer-body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    padding: 0;
+  }
+
+  .navbar-marvel .navbar-nav {
+    flex-direction: row;
+    align-items: center;
+    gap: 25px;
+  }
+
+  .navbar-marvel .drawer {
+    position: static;
+    margin: 0;
+    background: transparent;
+    border: none;
+  }
+
+  .navbar-marvel form {
+    width: auto;
+  }
+}
+
+@container (width < 1536px) {
+  .navbar-marvel .drawer-body {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 25px;
+  }
+
+  .navbar-marvel .navbar-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    gap: 15px;
+  }
+
+  .navbar-marvel form {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .navbar-marvel .drawer {
+    background: linear-gradient(135deg, #080808, #24102f);
+  }
+}
+
+/* Carousel responsive - Tablets */
+
+@media (max-width: 768px) {
+  #carouselMarvel {
+    max-width: 95%;
+    border-radius: 12px;
+  }
+
+  #carouselMarvel .carousel-caption {
+    min-height: 160px;
+    padding: 15px 15px 45px;
+  }
+
+  #carouselMarvel .carousel-control-prev,
+  #carouselMarvel .carousel-control-next {
+    width: 35px;
+    height: 35px;
+  }
+}
+
+/* Carousel responsive - Celulares */
+
+@media (max-width: 576px) {
+  #carouselMarvel {
+    max-width: 100%;
+    border-radius: 10px;
+    box-shadow: 0 0 12px #7b2cbf;
+  }
+
+  #carouselMarvel .carousel-caption {
+    min-height: 180px;
+    padding: 15px 10px 50px;
+  }
+
+  #carouselMarvel .carousel-caption h3 {
+    font-size: 1.5rem;
+  }
+
+  #carouselMarvel .carousel-caption p {
+    font-size: 1rem;
+  }
+
+  #carouselMarvel .carousel-control-prev,
+  #carouselMarvel .carousel-control-next {
+    width: 30px;
+    height: 30px;
+  }
+
+  #carouselMarvel .carousel-control-prev {
+    left: 5px;
+  }
+
+  #carouselMarvel .carousel-control-next {
+    right: 5px;
+  }
+
+  #carouselMarvel .carousel-indicators button {
+    width: 10px;
+    height: 10px;
+  }
+
+  #carouselMarvel .carousel-control-play-pause {
+    right: 10px;
+  }
+}
+
+/* Formulario de contacto - Responsive */
+
+@media (max-width: 576px) {
+  .formulario-contacto {
+    padding: 15px;
+    border-radius: 10px;
+  }
+
+  .formulario-contacto .form-control {
+    font-size: 1rem;
+  }
+
+  .formulario-contacto .btn {
+    max-width: 100%;
+  }
+}
+
+/* Accesibilidad - Movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
 }
