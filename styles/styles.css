@@ -50,7 +50,6 @@ header .logo-marvel {
   flex-shrink: 0;
 }
 
-
 /* Formulario de búsqueda */
 
 .buscador {
@@ -230,27 +229,27 @@ footer a:active .logo-marvel {
 }
 
 .navbar-marvel .btn-close {
-    cursor: pointer;
-    transition:
-        transform 0.3s ease,
-        background-color 0.3s ease,
-        box-shadow 0.3s ease;
+  cursor: pointer;
+  transition:
+    transform 0.3s ease,
+    background-color 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .navbar-marvel .btn-close:hover {
-    transform: scale(1.1);
-    background-color: #7b2cbf;
-    box-shadow: 0 0 10px #7b2cbf;
+  transform: scale(1.1);
+  background-color: #7b2cbf;
+  box-shadow: 0 0 10px #7b2cbf;
 }
 
 .navbar-marvel .btn-close:focus-visible {
-    outline: 2px solid #b77bea;
-    outline-offset: 4px;
+  outline: 2px solid #b77bea;
+  outline-offset: 4px;
 }
 
 .navbar-marvel .btn-close:active {
-    transform: scale(0.9);
-    background-color: #5b2080;
+  transform: scale(0.9);
+  background-color: #5b2080;
 }
 
 .navbar-marvel .drawer-title {
@@ -272,12 +271,12 @@ footer a:active .logo-marvel {
 }
 
 .navbar-marvel .buscador {
-    background-color: #101010;
-    color: #ffffff;
-    transition:
-        border-color 0.3s ease,
-        box-shadow 0.3s ease,
-        background-color 0.3s ease;
+  background-color: #101010;
+  color: #ffffff;
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    background-color 0.3s ease;
 }
 
 .navbar-marvel .buscador:focus {
@@ -616,31 +615,31 @@ footer a:active .logo-marvel {
 }
 
 .secciones img {
-    width: 100%;
-    max-width: 250px;
-    height: auto;
-    border-radius: 10px;
-    flex-shrink: 0;
-    transition:
-        transform 0.3s ease,
-        box-shadow 0.3s ease;
+  width: 100%;
+  max-width: 250px;
+  height: auto;
+  border-radius: 10px;
+  flex-shrink: 0;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .secciones a:hover img {
-    transform: scale(1.05);
-    box-shadow: 0 0 15px #7b2cbf;
+  transform: scale(1.05);
+  box-shadow: 0 0 15px #7b2cbf;
 }
 
 .secciones a:focus-visible img {
-    transform: scale(1.05);
-    box-shadow: 0 0 15px #7b2cbf;
-    outline: 2px solid #b77bea;
-    outline-offset: 4px;
+  transform: scale(1.05);
+  box-shadow: 0 0 15px #7b2cbf;
+  outline: 2px solid #b77bea;
+  outline-offset: 4px;
 }
 
 .secciones a:active img {
-    transform: scale(0.95);
-    box-shadow: 0 0 10px #ed1d24;
+  transform: scale(0.95);
+  box-shadow: 0 0 10px #ed1d24;
 }
 
 .section-title {
@@ -806,13 +805,244 @@ footer a:active .logo-marvel {
   outline: 2px solid #ffffff;
 }
 
+/* ========================================
+   MODALES - FICHAS DE PELÍCULAS
+======================================== */
+
+/* Contenedor principal del modal */
+.modal-marvel {
+  width: 90%;
+  max-width: 800px;
+  max-height: 90dvh;
+  margin: auto;
+  padding: 0;
+  background: linear-gradient(135deg, #101010, #24132e);
+  color: #ffffff;
+  border: 2px solid #7b2cbf;
+  border-radius: 15px;
+  box-shadow: 0 0 25px #7b2cbf;
+  overflow-y: auto;
+}
+
+/* Encabezado del modal */
+.modal-marvel .dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 20px;
+  background: linear-gradient(135deg, #101010, #32152e);
+  border-bottom: 2px solid #ed1d24;
+}
+
+/* Título del modal */
+.modal-marvel .dialog-title {
+  font-family: "Bangers", cursive;
+  font-size: 2rem;
+  color: #ed1d24;
+  text-shadow: 0 0 10px #ed1d24;
+  letter-spacing: 2px;
+  margin: 0;
+}
+
+/* Botón de cierre del encabezado */
+.modal-marvel .btn-close {
+  filter: brightness(0) invert(1);
+  opacity: 1;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition:
+    transform 0.3s ease,
+    filter 0.3s ease;
+}
+
+/* Cuerpo del modal */
+.modal-marvel .dialog-body {
+  padding: 20px;
+  font-family: "Barlow", sans-serif;
+  color: #ffffff;
+}
+
+/* Grid de la ficha de película */
+.ficha-pelicula {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+}
+
+/* Imagen de la ficha */
+.ficha-img {
+  display: block;
+  width: 100%;
+  max-width: 250px;
+  height: auto;
+  margin: 0 auto;
+  border: 2px solid #7b2cbf;
+  border-radius: 10px;
+  box-shadow: 0 0 15px #7b2cbf;
+}
+
+/* Contenedor de los datos */
+.ficha-datos {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+/* Contenedor de la sinopsis */
+.ficha-sinopsis {
+  margin-top: 25px;
+  padding: 20px 0 0;
+  border-top: 1px solid #7b2cbf;
+}
+
+/* Título de la sinopsis */
+.ficha-sinopsis h3 {
+  font-family: "Bangers", cursive;
+  font-size: 1.8rem;
+  color: #ed1d24;
+  text-shadow: 0 0 8px #ed1d24;
+  letter-spacing: 1px;
+  text-align: left;
+  margin: 0 0 12px;
+}
+
+/* Información de la película */
+.ficha-datos p {
+  font-family: "Barlow", sans-serif;
+  font-size: 1.1rem;
+  color: #ffffff;
+  text-align: left;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Descripción de la sinopsis */
+.ficha-sinopsis p {
+  font-family: "Barlow", sans-serif;
+  font-size: 1.1rem;
+  color: #ffffff;
+  line-height: 1.6;
+  text-align: left;
+  margin: 0;
+}
+
+/* Footer del modal */
+.modal-marvel .dialog-footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 20px;
+  background: linear-gradient(135deg, #101010, #32152e);
+  border-top: 2px solid #ed1d24;
+}
+
+/* Botón de cierre del modal */
+.modal-marvel .btn-cerrar-ficha {
+  background: #ed1d24;
+  color: #ffffff;
+  font-family: "Barlow", sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  padding: 10px 25px;
+  border: 2px solid #ed1d24;
+  border-radius: 8px;
+  box-shadow: 0 0 10px #ed1d24;
+  cursor: pointer;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+/* Botón de apertura de las fichas */
+.btn-ficha {
+  display: block;
+  width: 100%;
+  max-width: 200px;
+  margin: 20px auto 10px;
+  padding: 10px 20px;
+  background: #ed1d24;
+  color: #ffffff;
+  font-family: "Barlow", sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-align: center;
+  border: 2px solid #ed1d24;
+  border-radius: 8px;
+  box-shadow: 0 0 10px #ed1d24;
+  cursor: pointer;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+/* Fondo detrás del modal */
+.modal-marvel::backdrop {
+  background-color: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(5px);
+}
+
+/* Estado hover de los botones de las fichas */
+.btn-ficha:hover,
+.modal-marvel .btn-cerrar-ficha:hover {
+  background-color: #7b2cbf;
+  border-color: #7b2cbf;
+  color: #ffffff;
+  box-shadow: 0 0 15px #7b2cbf;
+  transform: scale(1.05);
+}
+
+/* Estado hover de la cruz de cierre */
+.modal-marvel .btn-close:hover {
+  transform: scale(1.2);
+  filter: brightness(0) invert(1) drop-shadow(0 0 5px #ed1d24);
+}
+
+/* Estado focus de los botones */
+.btn-ficha:focus-visible,
+.modal-marvel .btn-cerrar-ficha:focus-visible,
+.modal-marvel .btn-close:focus-visible {
+  outline: 2px solid #b77bea;
+  outline-offset: 4px;
+  box-shadow: 0 0 15px #7b2cbf;
+}
+
+/* Estado active de los botones */
+.btn-ficha:active,
+.modal-marvel .btn-cerrar-ficha:active {
+  background-color: #5a189a;
+  border-color: #5a189a;
+  transform: scale(0.95);
+}
+
+/* Estado active de la cruz de cierre */
+.modal-marvel .btn-close:active {
+  transform: scale(0.9);
+}
+
+/* Etiquetas de los datos */
+.ficha-datos strong {
+  color: #b77bea;
+  font-weight: 700;
+}
+
 /* Estilos de la sección de contacto */
 .grid-contacto {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
     "introduccion"
-    "formulario";
+    "formulario"
+    "preguntas";
   gap: 20px;
   padding: 20px;
 }
@@ -825,6 +1055,129 @@ footer a:active .logo-marvel {
 .area-formulario {
   grid-area: formulario;
   min-width: 0;
+}
+
+.area-preguntas {
+  grid-area: preguntas;
+  min-width: 0;
+  width: 100%;
+  max-width: 1000px;
+  margin: 30px auto;
+}
+
+/* Estilos del acordeón de preguntas frecuentes */
+.accordion-marvel {
+  border: 2px solid #7b2cbf;
+  border-radius: 15px;
+  box-shadow: 0 0 20px #7b2cbf;
+  overflow: hidden;
+}
+
+.accordion-marvel .accordion-item {
+  background-color: #101010;
+  border: none;
+  border-bottom: 1px solid #ed1d24;
+}
+
+.accordion-marvel .accordion-item:last-child {
+  border-bottom: none;
+}
+
+.accordion-marvel .accordion-header {
+  margin: 0;
+}
+
+.accordion-marvel .accordion-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 15px;
+  background-color: #101010;
+  color: #ffffff;
+  font-family: "Barlow", sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-align: left;
+  border: none;
+  cursor: pointer;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+.accordion-marvel .accordion-button:hover {
+  background-color: #291638;
+  color: #ffffff;
+  box-shadow: inset 0 0 10px #7b2cbf;
+}
+
+.accordion-marvel .accordion-button:focus-visible {
+  outline: 2px solid #b77bea;
+  outline-offset: -3px;
+  box-shadow: inset 0 0 10px #7b2cbf;
+}
+
+.accordion-marvel .accordion-button:active {
+  transform: scale(0.98);
+}
+
+.accordion-marvel .accordion-button[aria-expanded="true"] {
+  background: linear-gradient(135deg, #401515, #421866);
+  color: #ffffff;
+  box-shadow: none;
+}
+
+.accordion-marvel .accordion-button::after {
+  content: "";
+  display: block;
+  width: 10px;
+  height: 10px;
+  margin-left: 12px;
+  flex-shrink: 0;
+  border-right: 3px solid #ffffff;
+  border-bottom: 3px solid #ffffff;
+  background-image: none;
+  transform: rotate(45deg);
+  transition: transform 0.3s ease;
+}
+
+.accordion-marvel .accordion-button[aria-expanded="true"]::after {
+  background-image: none;
+  transform: rotate(225deg);
+}
+
+.accordion-marvel .accordion-body {
+  padding: 15px;
+  background-color: #171019;
+  color: #ffffff;
+  font-family: "Barlow", sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.accordion-marvel .accordion-body a:hover {
+  color: #ed1d24;
+  text-decoration: underline;
+}
+
+.accordion-marvel .accordion-body a:focus-visible {
+  outline: 2px solid #b77bea;
+  outline-offset: 4px;
+}
+
+.accordion-marvel .accordion-body a:active {
+  color: #ffffff;
+}
+
+.accordion-marvel .accordion-body a {
+  color: #b77bea;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 0.3s ease;
 }
 
 .formulario-contacto {
@@ -1128,6 +1481,49 @@ footer .logo-marvel {
       "doom6 doom8 doom8 doom8";
     gap: 15px;
   }
+  /* Modal de películas - Tablet */
+  .modal-marvel {
+    width: 85%;
+  }
+
+  .modal-marvel .dialog-title {
+    font-size: 2.3rem;
+  }
+
+  .modal-marvel .dialog-body {
+    padding: 25px;
+  }
+
+  .ficha-pelicula {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 25px;
+  }
+
+  .ficha-datos p {
+    font-size: 1.15rem;
+  }
+
+  .ficha-sinopsis h3 {
+    font-size: 2rem;
+  }
+
+}
+
+/* Acordeón de preguntas frecuentes - Tablet */
+.accordion-marvel .accordion-button {
+  padding: 18px;
+  font-size: 1.2rem;
+}
+
+.accordion-marvel .accordion-body {
+  padding: 20px;
+  font-size: 1.1rem;
+}
+
+.accordion-marvel .accordion-button::after {
+  width: 12px;
+  height: 12px;
+  margin-left: 15px;
 }
 
 /* Media Query - Escritorio */
@@ -1145,7 +1541,6 @@ footer .logo-marvel {
     font-size: 5rem;
     margin-bottom: 0;
   }
-
 
   /* Grilla principal del Index */
   .grid-inicio {
@@ -1225,13 +1620,60 @@ footer .logo-marvel {
     content: none;
   }
 
+  /* Modal de películas - Escritorio */
+  .modal-marvel {
+    width: 80%;
+  }
+
+  .modal-marvel .dialog-title {
+    font-size: 2.5rem;
+  }
+
+  .modal-marvel .dialog-body {
+    padding: 30px;
+  }
+
+  .ficha-pelicula {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 30px;
+  }
+
+  .ficha-img {
+    max-width: 280px;
+  }
+
+  .ficha-datos p {
+    font-size: 1.2rem;
+  }
+
+  .ficha-sinopsis h3 {
+    font-size: 2.2rem;
+  }
+
+  .ficha-sinopsis p {
+    font-size: 1.2rem;
+  }
+
   /* Grilla principal de Contacto */
   .grid-contacto {
     grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-    grid-template-areas: "introduccion formulario";
+    grid-template-areas:
+      "introduccion formulario"
+      "preguntas preguntas";
     align-items: center;
     gap: 30px;
     padding: 30px;
+  }
+
+  /* Acordeón de preguntas frecuentes - Escritorio */
+  .accordion-marvel .accordion-button {
+    padding: 20px;
+    font-size: 1.3rem;
+  }
+
+  .accordion-marvel .accordion-body {
+    padding: 25px;
+    font-size: 1.2rem;
   }
 
   /* Grilla del formulario */
@@ -1414,10 +1856,10 @@ footer .logo-marvel {
 
 /* Accesibilidad - Movimiento reducido */
 @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
-    }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
